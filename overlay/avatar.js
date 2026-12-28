@@ -3,6 +3,12 @@ const avatarElement = document.getElementById('avatar');
 let ws;
 const RELOAD_INTERVAL = 2000;
 
+function setAvatarState(state) {
+    if (['idle', 'thinking', 'talking'].includes(state)) {
+        avatarElement.className = state;
+    }
+}
+
 function connect() {
     // Construct websocket URL relative to current host
     const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
@@ -19,9 +25,7 @@ function connect() {
         try {
             const data = JSON.parse(event.data);
             console.log("State change:", data.state);
-            if (['idle', 'thinking', 'talking'].includes(data.state)) {
-                avatarElement.className = data.state;
-            }
+            setAvatarState(data.state);
         } catch (e) {
             console.error("Failed to parse websocket message", e);
         }
@@ -39,5 +43,11 @@ function connect() {
     };
 }
 
-// Initial connection
-connect();
+// A file opened from disk must never enter the live socket/reconnect loop.
+if (location.protocol === 'file:') {
+    const script = document.createElement('script');
+    script.src = 'rehearsal.js';
+    document.body.append(script);
+} else {
+    connect();
+}
