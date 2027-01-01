@@ -24,7 +24,7 @@
 | FR-012 | Conversation History (In-Memory) | As a streamer, I want Chuks to remember the last 30 messages in the current session, so that conversation flows naturally. | MUS |
 | FR-013 | PostgreSQL Persistent Memory | As a streamer, I want session transcripts and summaries saved to a database, so that Chuks remembers past streams. | Future |
 | FR-014 | Memory Management CLI | As a streamer, I want CLI commands to list, clear, pin, and export memory, so that I control what Chuks remembers. | Future |
-| FR-015 | YouTube Chat Integration | As a streamer, I want Chuks to read and respond to YouTube live chat messages and `!ai` commands. | Future |
+| FR-015 | YouTube Chat Integration | As a streamer, I want Chuks to read and respond to YouTube live chat commands (`!ai` and `!chuks`). | [Queue path implemented](features/OfflineRehearsal.md#what-the-live-code-did) |
 | FR-016 | Stream Start Announcement | As a streamer, I want Chuks to auto-greet the stream when it starts. | Future |
-| FR-017 | Hotkey Manual Trigger | As a streamer, I want to press a hotkey to force Chuks to respond, bypassing normal trigger logic. | Future |
+| FR-017 | Hotkey Manual Trigger | As a streamer, I want to press a hotkey (default F9) to queue a prompt without saying a wake word. | [Queue path implemented](features/OfflineRehearsal.md#what-the-live-code-did) |
 | FR-018 | Dashboard / Monitor UI | As a streamer, I want a web dashboard showing Chuks' thinking queue, recent responses, and status. | Future |

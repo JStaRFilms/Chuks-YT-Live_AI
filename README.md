@@ -1,30 +1,28 @@
-<p align="center">
-  <img src="overlay/chuks-avatar.svg" width="120" alt="Chuks Avatar" />
-</p>
+# Chuks · One last fix
 
-<h1 align="center">🎙️ Chuks — AI Live Stream Co-Host</h1>
+Chuks was a co-host for John's coding streams. The idea was to give chat a voice and let
+viewers see the pause between a question and a punchline. John uses GPT Live now.
+This is Chuks' last rehearsal.
 
-<p align="center">
-  <strong>A real-time AI companion that listens, thinks, and speaks on your live streams.</strong>
-  <br/>
-  Powered by Groq LLM • Kokoro TTS • Whisper STT • FastAPI
-</p>
+**Play it offline:** download and extract the repository, then double-click
+[`overlay/index.html`](overlay/index.html) in your file manager. Keep the overlay folder
+together. Select **Play scene**. Use **Stop scene** or **Esc** to cut, then **Replay scene**
+for another take. Close the tab to finish.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/python-3.11+-blue?logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" />
-  <img src="https://img.shields.io/badge/Groq-LLM%20%2B%20Whisper-orange" />
-  <img src="https://img.shields.io/badge/Kokoro-TTS-purple" />
-  <img src="https://img.shields.io/badge/OBS-Ready-green?logo=obsstudio&logoColor=white" />
-</p>
+It's a silent, scripted 16-second scene. The F9 cue and chat message are simulated;
+the animated OBS avatar is the original. No server, installation, microphone, account,
+or API key. Open the file from disk (`file:`), not through a web server or GitHub's file viewer.
 
----
+[See the illustrated walkthrough, evidence and limits](docs/features/OfflineRehearsal.md)
 
-## What is Chuks?
+![Simulated chat and Chuks delivering the punchline in the offline rehearsal](docs/features/images/chuks-talking.png)
 
-Chuks is an AI co-host for YouTube live streams. He **listens** to your microphone, **thinks** using a Groq-hosted LLM, and **speaks back** through Kokoro text-to-speech — all with an animated avatar in OBS.
+<details>
+<summary>Original live system · historical reference, not needed for the rehearsal</summary>
 
-Say **"Hey Chuks, what do you think about Python?"** and he'll respond out loud with a witty take, while his avatar animates in your stream overlay.
+The live prototype connected Whisper, Groq, Kokoro and OBS. The notes below describe
+the original setup, not a supported service. **Starting FastAPI starts microphone capture**
+and may contact external services. The live stack was not run for this exhibit.
 
 ### ✨ Features
 
@@ -65,7 +63,7 @@ Say **"Hey Chuks, what do you think about Python?"** and he'll respond out loud 
 
 ---
 
-## Quick Start
+## Original live setup
 
 ### Prerequisites
 
@@ -141,7 +139,7 @@ python -m uvicorn src.main:app --host 0.0.0.0 --port 8000
 
 ## Talking to Chuks
 
-Chuks uses a **wake word** system — he only responds when addressed:
+The microphone transcript filter checks for prefixes, including:
 
 | Trigger | Example |
 |---------|---------|
@@ -149,7 +147,12 @@ Chuks uses a **wake word** system — he only responds when addressed:
 | `"Yo Chuks, ..."` | "Yo Chuks, tell me something interesting" |
 | `"Chuks, ..."` | "Chuks, explain async await" |
 
-Everything else is ignored — background noise, side conversations, coughs. 🔇
+Bare `hey` and `yo` prefixes also match. This is a transcript filter, not a microphone privacy switch.
+
+- [Hotkey](src/hotkey.py): `HOTKEY_TRIGGER` defaults to F9 and queues a prompt for commentary.
+- [Chat](src/youtube_chat.py): with `YOUTUBE_VIDEO_ID` set, the poller accepts
+  `!ai ` or `!chuks ` followed by a question (case-insensitive commands).
+- Both feed the [same bounded queue](src/orchestrator.py); neither forces immediate speech.
 
 ---
 
@@ -203,7 +206,8 @@ Set `KOKORO_VOICE` in `.env`. Popular choices:
 ├── overlay/
 │   ├── index.html        # OBS browser source
 │   ├── styles.css        # Avatar animations
-│   └── chuks-avatar.svg  # SVG avatar
+│   ├── avatar.js         # State renderer and hosted WebSocket client
+│   └── rehearsal.js      # File-only scene using the inline SVG in index.html
 ├── config/
 │   └── persona.json      # Chuks' personality config
 ├── scripts/
@@ -232,23 +236,12 @@ curl -X POST http://localhost:8000/chat \
 
 ---
 
-## Roadmap
+## Later work
 
-- [x] Core LLM chat loop with persona
-- [x] Kokoro TTS + audio playback
-- [x] Groq Whisper STT with model rotation
-- [x] OBS avatar overlay with WebSocket
-- [x] Wake word detection
-- [x] Streaming LLM → sentence-by-sentence TTS
-- [x] Echo suppression + transcript filtering
-- [ ] PostgreSQL persistent memory (cross-session)
-- [ ] YouTube live chat integration (`!ai` commands)
-- [ ] Hotkey manual trigger
-- [ ] Stream start auto-greeting
-- [ ] Real-time monitoring dashboard
-- [ ] Memory management CLI
-
----
+The original roadmap marked several features as future work. The source also includes
+[session storage](src/db.py), [memory tools](scripts/memory_cli.py), the hotkey and chat
+paths above, a [startup greeting](src/orchestrator.py) and the [dashboard](dashboard/).
+Their presence in the code is not a live integration test.
 
 ## Tech Stack
 
@@ -264,6 +257,8 @@ curl -X POST http://localhost:8000/chat \
 | Real-time Comms | FastAPI WebSockets |
 
 ---
+
+</details>
 
 ## License
 

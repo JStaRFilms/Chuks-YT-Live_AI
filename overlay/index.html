@@ -35,6 +35,35 @@
             </svg>
         </div>
     </div>
+    <template id="rehearsal">
+        <link rel="stylesheet" href="rehearsal.css">
+        <main>
+            <header>
+                <strong>Chuks <span>/</span> Offline rehearsal</strong>
+                <span>Simulated events</span>
+            </header>
+            <h1>One last fix<span>.</span></h1>
+            <div class="stage">
+                <div class="monitor">
+                    <div id="screen" aria-hidden="true"></div>
+                    <div class="readout">Avatar &nbsp;/&nbsp; <b id="state">Idle</b></div>
+                </div>
+                <section aria-label="Scripted transcript" aria-live="polite">
+                    <div id="intro">
+                        <h2>On the cue sheet</h2>
+                        <p>John taps F9. A viewer checks in on his “tiny” code change.</p>
+                        <small>Two cues · 16 seconds · Silent</small>
+                    </div>
+                    <div id="lines"></div>
+                </section>
+            </div>
+            <footer>
+                <button type="button" id="play">Play scene</button>
+                <span id="status" role="status">Ready</span>
+                <small>No mic, accounts or network</small>
+            </footer>
+        </main>
+    </template>
     <script src="avatar.js"></script>
 </body>
 

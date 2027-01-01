@@ -11,8 +11,8 @@ Enable Chuks to read and respond to YouTube live chat messages during a stream. 
 ## Data Flow
 1. **Initialize**: App starts. `main.py` checks for `YOUTUBE_VIDEO_ID`.
 2. **Poll**: `ChatPoller` in `src/youtube_chat.py` polls YouTube for chat messages every few seconds using `pytchat`.
-3. **Filter**: `ChatPoller` ignores messages not starting with `!ai` or `!chuks` (case-insensitive).
-4. **Queue**: Valid messages are handled via `handle_chat_message` from `orchestrator.py`. The text is prepended with `[YouTube Chat] {viewer_name} asks: {text}` and queued.
+3. **Filter**: `ChatPoller` looks for `!ai ` or `!chuks ` (case-insensitive, with a space) and requires a nonempty query. It reads chat; it does not post replies to YouTube.
+4. **Queue**: Valid messages are handled via `handle_chat_message` from `orchestrator.py`. The text is prepended with `[YouTube Chat] {viewer_name} asks: {text}` and queued if there is room. The five-slot queue is shared with mic and hotkey prompts.
 5. **Process**: Orchestrator's `process_queue_loop` processes the queued message, queries the LLM, and triggers TTS output.
 6. **Graceful Degradation**: If `YOUTUBE_VIDEO_ID` is absent or connection fails, the app continues normal operation (mic + WS).
 
